@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股涨停个股跟踪</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:900px;margin:30px auto;padding:0 20px;line-height:1.7;color:#222}a{color:#0969da}h2{border-top:1px solid #ddd;padding-top:16px}</style>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script></head>
+<body><p><a href="index.html">← 首页</a></p><div id="c">加载中…</div>
+<script>fetch('https://raw.githubusercontent.com/vincecxh1105-ai/stock-review-ledger/main/limitup.md').then(r=>r.text()).then(t=>{document.getElementById('c').innerHTML=marked.parse(t)}).catch(e=>{document.getElementById('c').textContent='加载失败，请稍后刷新'})</script>
+</body></html>
