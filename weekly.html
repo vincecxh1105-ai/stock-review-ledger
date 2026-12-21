@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周总结与下周预测</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:900px;margin:30px auto;padding:0 20px;line-height:1.7;color:#222}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px}a{color:#0969da}</style>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script></head>
+<body><p><a href="index.html">← 首页</a></p><div id="c">加载中…</div>
+<script>fetch('https://raw.githubusercontent.com/vincecxh1105-ai/stock-review-ledger/main/README.md').then(r=>r.text()).then(t=>{const parts=t.split(/^## /m).filter(p=>p.includes('周总结'));document.getElementById('c').innerHTML=parts.length?marked.parse('# 周总结与下周预测\n\n## '+parts.join('\n## ')):'<h1>周总结与下周预测</h1><p>首期将于周日 15:00 更新。</p>'}).catch(e=>{document.getElementById('c').textContent='加载失败，请稍后刷新'})</script>
+</body></html>
