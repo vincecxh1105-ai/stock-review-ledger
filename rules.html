@@ -153,10 +153,10 @@
 <p>2. 存放：本地 SQLite 单文件 <code>~/workspace/goals/a/hidden_files/archive/market_archive.db</code>，不进GitHub；抓取脚本 <code>~/workspace/goals/a/hidden_files/scripts/archive_daily.py</code>。</p>
 <p>3. 股票表 stock_daily（剔除北交所9/8开头、ST，约5030只）：日期、代码、名称、开盘、最高、最低、收盘、涨跌幅、成交量、成交额、换手率、MA5/10/20/30/60/120。</p>
 <p>4. 板块表 board_daily（行业+概念，概念过滤伪概念）：日期、板块代码、名称、类型（industry/concept）、开盘、最高、最低、收盘、涨跌幅。</p>
-<p>5. close_hist 保留近170日收盘价供均线计算；stock_daily/board_daily 保留最近30个交易日滚动删除。</p>
+<p>5. close_hist 保留近200日收盘价供均线计算；stock_daily/board_daily 保留最近60个交易日（2026-12-22用户由30日调整为60日），每日一新换旧滚动删除最旧交易日。</p>
 <p>6. 数据补全：缺口换源重试补上（股票新浪/腾讯/东财，板块东财多主机），不带缺口汇报完成；确实补不到的说明原因和数量，缺口记入 gaps 表，不编造。</p>
 <p>7. 以后历史数据分析优先查存档，实时价才请求接口。</p>
-<p>8. 板块20日回填（2026-12-22用户要求先补全再计算）：983个板块（行业495+概念488）近20个交易日（2026-11-25至12-22）开高低收+涨跌幅已写入 board_daily，共19566行；12个新设板块设立前无数据，缺94个板块日（其他多元金融、近期解禁、即将解禁、定增股/定增预案/增发预案指数/增发募集指数、股东户数增/减、回购计划、控制权变更、海外业务），不编造。回填脚本 backfill_board_20d.py，日K缓存 industry_kline_20d_cache.json/concept_kline_20d_cache.json。</p>
+<p>8. 60日回填（2026-12-22晚用户要求窗口改60日并补齐前面40天）：stock_daily 5030只、board_daily 983个板块（行业495+概念488）近60个交易日（2026-09-22至12-22）已补齐，个股301383行、板块58308行；18个新设板块设立前无数据，60只个股因停牌/新上市不足60日，均不编造。回填脚本 backfill_60d.py。</p>
 <h2>二十、板块趋势图页（2026-12-22晚定版，行业/概念统一20日，每日15:45滚动更新）</h2>
 <p>网页：<a href="https://vincecxh1105-ai.github.io/stock-review-ledger/sector_trend.html">https://vincecxh1105-ai.github.io/stock-review-ledger/sector_trend.html</a></p>
 <p>1. <b>入选口径</b>：近20个交易日只统计上涨榜——行业涨幅Top10出现≥3次、概念涨幅Top20出现≥3次的板块入选；下跌榜出现不计算。2026-12-22版（窗口2026-11-25至12-22）：行业12个、概念55个，共67个。</p>
