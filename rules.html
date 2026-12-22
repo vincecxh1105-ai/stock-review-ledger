@@ -174,4 +174,10 @@
 <p>3. 页面按日期倒序追加：每节日期标记+新增概念板块名（代码）+全部成分股票（名称+代码+标记日期当日涨跌幅，红涨绿跌；成分名单为追加时当前名单）。没有新增不追加条目，只更新页面「最近检查日期」。</p>
 <p>4. 首版（2026-12-22）：存档60日窗口内可识别的新设概念按首次出现日倒序列出（2026-12-14近期解禁/即将解禁、12-07定增股等、11-30海外业务等、11-02、10-19各批）；窗口前设立、无法确认设立日的概念只作基线，不编造设立日期。</p>
 <p>5. 文件：页面 ~/workspace/goals/a/site/new_concepts.html；脚本 hidden_files/scripts/gen_new_concepts.py（init/check/render）；东财限流多主机轮换+退避重试、成分股断点续跑，429立即停并说明，不编造。</p>
-</body></html>
+</body></html><h2>二十二、长期存档（GitHub 5年分片，2026-12-22晚用户确认）</h2>
+<p>索引页：<a href="https://vincecxh1105-ai.github.io/stock-review-ledger/archive.html">https://vincecxh1105-ai.github.io/stock-review-ledger/archive.html</a></p>
+<p>1. 查询分工：近60个交易日查本地存档 market_archive.db；超过60日下载GitHub月分片。保留近5年，每日一新换旧。</p>
+<p>2. 存放：仓库 data-archive/stocks/ 与 data-archive/boards/ 按月分片 YYYY-MM.csv.gz.b64，清单 data-archive/manifest.json（含行数、日期范围、SHA256），索引页 archive.html 列下载链接。</p>
+<p>3. 格式：推送通道仅支持文本，分片为CSV→gzip→base64；还原 base64 -d YYYY-MM.csv.gz.b64 | gzip -d &gt; YYYY-MM.csv。字段与本地存档一致（个股含MA5-120，板块含类型）。</p>
+<p>4. 每日更新并入15:10存档任务：long_archive.py daily 重导出当月分片、更新索引、删除5年前当天数据，分批推送。</p>
+<p>5. 历史回填分批断点续跑，先近1年再至5年；以当前名单为宇宙，缺日如实缺失不编造。首批本地60日8个分片（2026-09-22至12-22）已上线。</p>
