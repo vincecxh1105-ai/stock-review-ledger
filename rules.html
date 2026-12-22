@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>选股与复盘规则</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:820px;margin:30px auto;padding:0 20px;line-height:1.8;color:#222}a{color:#0969da;word-break:break-all}h2{border-bottom:1px solid #eee;padding-bottom:6px;margin-top:36px}code{background:#f6f8fa;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}</style></head><body><p><a href="index.html">← 首页</a></p><h1>A股分析系统规则（详细版·最新汇总）</h1>
-<p>制定：2026-12-21用户逐条确认；更新：2026-12-22（汇总12-21至12-22全部新增与变更，与定时任务实际执行内容核对一致）。</p>
+<p>制定：2026-12-21用户逐条确认；更新：2026-12-22（汇总12-21至12-22全部新增与变更，与定时任务实际执行内容核对一致；12-22晚补入板块趋势图页定版规则，见第二十节）。</p>
 <p>本文为现行全部规则汇总。用户修改规则时，同步更新本文、规则网页与对应定时任务。</p>
 <h2>一、系统总览与运行时间（北京时间）</h2>
 <p>| 时间 | 任务 | 频率 |</p>
@@ -134,7 +134,7 @@
 <p>5. 授权范围仅限：每时点新选候选自动加入、用户明确确认的批次加入。不做其他账户变更，不交易。2026-12-18那批5只（工业富联/新易盛/长江电力/美的集团/招商银行）用户已叫停，不加入。分组「重点关注好股」用户已取消，不重试，除非用户再要求。</p>
 <h2>十六、GitHub网页与授权</h2>
 <p>1. 仓库：vincecxh1105-ai/stock-review-ledger（公开，main分支），永久链接 <a href="https://github.com/vincecxh1105-ai/stock-review-ledger">https://github.com/vincecxh1105-ai/stock-review-ledger</a> ；Pages首页 <a href="https://vincecxh1105-ai.github.io/stock-review-ledger/">https://vincecxh1105-ai.github.io/stock-review-ledger/</a></p>
-<p>2. 页面清单（首页链接顺序）：每日收盘总结 daily.html、候选股票复盘台账 ledger.html、涨停跟踪 limitup.html、板块跟踪 sector.html、近5日涨停走势 zttrend.html、周总结 weekly.html、盘前重大信息 morning.html、投资策略建议 strategy-YYYY-MM-DD.html（每期一页）、选股与复盘规则 rules.html。</p>
+<p>2. 页面清单（首页链接顺序）：每日收盘总结 daily.html、候选股票复盘台账 ledger.html、涨停跟踪 limitup.html、板块跟踪 sector.html、板块趋势图 sector_trend.html（行业/概念统一20日窗口，每日15:45随板块任务滚动更新，见第二十节）、近5日涨停走势 zttrend.html、周总结 weekly.html、盘前重大信息 morning.html、投资策略建议 strategy-YYYY-MM-DD.html（每期一页）、选股与复盘规则 rules.html。</p>
 <p>3. 用户2026-12-21已授权直接更新GitHub网页，不用在聊天先问；平台批准卡可能仍会出现（无法从本端关闭），相关改动尽量批量一次推送。推送后验证Pages可访问，构建延迟如实说明。</p>
 <p>4. 给用户Pages网页链接，不给Code文件链接（Code显示的是HTML源码）。</p>
 <p>5. 同步失败须说明并附本地文件。</p>
@@ -147,6 +147,7 @@
 <p>1. 策略PPT板块权重是否写入盘中选股规则（第十四节）。</p>
 <p>2. 工业富联分红实施公告静默盯守、0.382形态每日盘后筛选、华为链企稳盯守：2026-12-20提出，用户未确认，不创建。</p>
 <p>3. 143只形态股全表/按市值PE收窄：用户需要时再给。</p>
+<p>4. 板块趋势图（第二十节）是否每日滚动更新（可并入15:45板块任务）待用户确认，确认前不执行、不新增/修改定时任务。</p>
 <h2>十九、行情存档（每日15:30）</h2>
 <p>1. 每个交易日15:30收盘后存档当日全量行情（定时任务 a-share-archive-1530，非交易日安静），与已有15:30任务并行。</p>
 <p>2. 存放：本地 SQLite 单文件 <code>~/workspace/goals/a/hidden_files/archive/market_archive.db</code>，不进GitHub；抓取脚本 <code>~/workspace/goals/a/hidden_files/scripts/archive_daily.py</code>。</p>
@@ -154,4 +155,14 @@
 <p>4. 板块表 board_daily（行业+概念，概念过滤伪概念）：日期、板块代码、名称、类型（industry/concept）、开盘、最高、最低、收盘、涨跌幅。</p>
 <p>5. close_hist 保留近170日收盘价供均线计算；stock_daily/board_daily 保留最近30个交易日滚动删除。</p>
 <p>6. 数据补全：缺口换源重试补上（股票新浪/腾讯/东财，板块东财多主机），不带缺口汇报完成；确实补不到的说明原因和数量，缺口记入 gaps 表，不编造。</p>
-<p>7. 以后历史数据分析优先查存档，实时价才请求接口。</p></body></html>
+<p>7. 以后历史数据分析优先查存档，实时价才请求接口。</p>
+<p>8. 板块20日回填（2026-12-22用户要求先补全再计算）：983个板块（行业495+概念488）近20个交易日（2026-11-25至12-22）开高低收+涨跌幅已写入 board_daily，共19566行；12个新设板块设立前无数据，缺94个板块日（其他多元金融、近期解禁、即将解禁、定增股/定增预案/增发预案指数/增发募集指数、股东户数增/减、回购计划、控制权变更、海外业务），不编造。回填脚本 backfill_board_20d.py，日K缓存 industry_kline_20d_cache.json/concept_kline_20d_cache.json。</p>
+<h2>二十、板块趋势图页（2026-12-22晚定版，行业/概念统一20日，每日15:45滚动更新）</h2>
+<p>网页：<a href="https://vincecxh1105-ai.github.io/stock-review-ledger/sector_trend.html">https://vincecxh1105-ai.github.io/stock-review-ledger/sector_trend.html</a></p>
+<p>1. <b>入选口径</b>：近20个交易日只统计上涨榜——行业涨幅Top10出现≥2次、概念涨幅Top20出现≥2次的板块入选；下跌榜出现不计算。2026-12-22版（窗口2026-11-25至12-22）：行业46个、概念96个，共142个。</p>
+<p>2. <b>布局顺序</b>：行业数据表 → 行业趋势图 → 概念数据表 → 概念趋势图；页面顶部设锚点跳转到各部分。</p>
+<p>3. <b>数据表</b>：每格为当日涨跌幅（不是价格），红涨绿跌；上榜当天的单元格加粗、字号大一号、浅黄底纹标识；含上涨榜次数列与20日累计列。</p>
+<p>4. <b>趋势图</b>：每板块一张独立小图（不聚合多线），画近20日收盘价；趋势线统一黑色，上涨日红点、下跌日绿点；每点标注收盘价+当日涨跌幅；横轴标全20个日期，纵轴价格分段刻度+网格线；点击小图放大。</p>
+<p>5. <b>数据原则</b>（用户明确要求）：数据没补全先补全再出图，不带缺口出图；已获取过的数据优先复用（存档/已有数据），只补新入选板块缺失的数据，不重复抓取、不编造；概念等用收盘锚点+每日涨跌幅反推时，页内注明口径。</p>
+<p>6. <b>文件路径</b>：本地页面 <code>~/workspace/goals/a/site/sector_trend.html</code>；生成脚本 <code>~/workspace/goals/a/hidden_files/scripts/gen_sector_trend_v4.py</code>；数据 <code>~/workspace/goals/a/hidden_files/sector_trend_data_v4.json</code>。</p>
+<p>7. <b>例行更新未定</b>：是否每日滚动更新（可并入15:45板块任务）待用户确认（见第十八节未定事项第4条），确认前手动生成，不新增/修改定时任务。</p></body></html>
