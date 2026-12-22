@@ -181,3 +181,10 @@
 <p>3. 格式：推送通道仅支持文本，分片为CSV→gzip→base64；还原 base64 -d YYYY-MM.csv.gz.b64 | gzip -d &gt; YYYY-MM.csv。字段与本地存档一致（个股含MA5-120，板块含类型）。</p>
 <p>4. 每日更新并入15:10存档任务：long_archive.py daily 重导出当月分片、更新索引、删除5年前当天数据，分批推送。</p>
 <p>5. 历史回填分批断点续跑，先近1年再至5年；以当前名单为宇宙，缺日如实缺失不编造。首批本地60日16个分片（2026-09-22至12-22）已上线。</p>
+<h2>二十三、龙虎榜存档（GitHub 5年滑动窗口，交易日19:00，2026-12-23用户确认）</h2>
+<p>网页：<a href="https://vincecxh1105-ai.github.io/stock-review-ledger/lhb.html">https://vincecxh1105-ai.github.io/stock-review-ledger/lhb.html</a></p>
+<p>1. 数据：东方财富龙虎榜上榜记录+买入前五/卖出前五席位，含日期、代码、名称、上榜原因、涨跌幅、换手率、龙虎榜买入/卖出/净额及各席位买入/卖出/净额（人民币元）。</p>
+<p>2. 保留近5年滑动窗口：每交易日19:00定时任务 a-share-lhb-daily-1900 追加当天、删除5年前当天以前数据；非交易日安静跳过，数据校验异常不推送坏数据。</p>
+<p>3. 存储：本地SQLite hidden_files/lhb/lhb.db；GitHub data-archive/lhb/ 按月分片 YYYY-MM.csv.gz.b64（chunk≤280KB，清单 lhb_manifest.json），还原 cat YYYY-MM.csv.gz.b64.* | base64 -d | gzip -d。网页显示最近交易日龙虎榜表+历史分片下载。</p>
+<p>4. 脚本 hidden_files/scripts/lhb_archive.py，按月断点续传；推送遵循批量推送规范，审批超时数据保留本地下次一并推。</p>
+<p>5. 首版回填2021-12-23至2026-12-22近5年，暂存本地待批量审批后推送上线。</p>
