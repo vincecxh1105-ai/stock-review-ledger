@@ -180,4 +180,4 @@
 <p>2. 存放：仓库 data-archive/stocks/ 与 data-archive/boards/ 按月分片 YYYY-MM.csv.gz.b64，清单 data-archive/manifest.json（含行数、日期范围、SHA256），索引页 archive.html 列下载链接。</p>
 <p>3. 格式：推送通道仅支持文本，分片为CSV→gzip→base64；还原 base64 -d YYYY-MM.csv.gz.b64 | gzip -d &gt; YYYY-MM.csv。字段与本地存档一致（个股含MA5-120，板块含类型）。</p>
 <p>4. 每日更新并入15:10存档任务：long_archive.py daily 重导出当月分片、更新索引、删除5年前当天数据，分批推送。</p>
-<p>5. 历史回填分批断点续跑，先近1年再至5年；以当前名单为宇宙，缺日如实缺失不编造。首批本地60日8个分片（2026-09-22至12-22）已上线。</p>
+<p>5. 历史回填分批断点续跑，先近1年再至5年；以当前名单为宇宙，缺日如实缺失不编造。首批本地60日16个分片（2026-09-22至12-22）已上线。</p>
