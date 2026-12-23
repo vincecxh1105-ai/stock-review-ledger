@@ -970,17 +970,17 @@
  {
   "month": "2026-12",
   "path": "data-archive/lhb/2026-12.csv.gz.b64",
-  "rows": 1290,
+  "rows": 1365,
   "date_min": "2026-12-01",
-  "date_max": "2026-12-22",
-  "trading_days": 16,
-  "csv_bytes": 1283976,
-  "gz_bytes": 288283,
-  "b64_bytes": 389438,
+  "date_max": "2026-12-23",
+  "trading_days": 17,
+  "csv_bytes": 1358351,
+  "gz_bytes": 305013,
+  "b64_bytes": 412036,
   "chunks": [
    "data-archive/lhb/2026-12.csv.gz.b64.001",
    "data-archive/lhb/2026-12.csv.gz.b64.002"
   ],
-  "sha256_gz": "b0d5359795a4043636e5248cdc622d731ff58744d4f2046f3ad5eccb4dd32d85"
+  "sha256_gz": "6599335f74332030f63241553379af7dbe1981ecd9b9405edd459776c2c42aa4"
  }
 ]
