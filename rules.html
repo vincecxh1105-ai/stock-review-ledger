@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>选股与复盘规则</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:820px;margin:30px auto;padding:0 20px;line-height:1.8;color:#222}a{color:#0969da;word-break:break-all}h2{border-bottom:1px solid #eee;padding-bottom:6px;margin-top:36px}code{background:#f6f8fa;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}</style></head><body><p><a href="index.html">← 首页</a></p>
 <h1>A股分析系统规则（详细版·最新汇总）</h1>
-<p>制定：2026-12-21用户逐条确认；重新生成：2026-12-23（汇总12-21至12-23全部新增与变更，与全部定时任务实际执行时间核对一致；含盘前信息窗口、板块趋势图、新增概念、五年长期存档、龙虎榜存档，以及2026-12-23板块个股存档由15:10改至19:00与龙虎榜一致）。本文只含A股规则。</p>
+<p>制定：2026-12-21用户逐条确认；重新生成：2026-12-23（汇总12-21至12-23全部新增与变更，与全部定时任务实际执行时间核对一致；含盘前信息窗口、板块趋势图、新增概念、五年长期存档、龙虎榜存档，以及2026-12-23用户澄清：板块个股数据15:10抓取先临时放本地，19:00龙虎榜数据出来后一起推远端（不是19:00才抓行情））。本文只含A股规则。</p>
 <p>本文为现行全部规则汇总。用户修改规则时，同步更新本文、规则网页与对应定时任务。</p>
 <h2>一、系统总览与运行时间（北京时间）</h2>
-<table><tr><td>时间</td><td>任务</td><td>频率</td></tr><tr><td>07:00</td><td>盘前重大信息分析</td><td>每天（含周末/休市日，周末侧重周末消息与下周展望）</td></tr><tr><td>10:00 / 11:00 / 13:30 / 14:30</td><td>盘中大盘分析+选股+复盘</td><td>每个交易日；休市或行情日期非当天保持安静</td></tr><tr><td>15:30</td><td>每日收盘总结页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:30</td><td>涨停跟踪页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:30</td><td>近5日涨停股走势页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:30</td><td>新增概念板块跟踪页检查</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:45</td><td>板块跟踪页+板块趋势图页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>19:00</td><td>板块和个股行情存档（60日本地库+当月长期分片）</td><td>每个交易日；非交易日安静；2026-12-23由15:10改至19:00</td></tr><tr><td>19:00</td><td>龙虎榜存档</td><td>每个交易日；非交易日安静；与板块个股存档同一时间</td></tr><tr><td>周日15:00</td><td>周总结与下周预测</td><td>每周；本周无交易日安静</td></tr><tr><td>每周（用户发PPT时）</td><td>投资策略建议页</td><td>用户每周发一份策略PPT，生成dated页面直接推GitHub</td></tr></table>
+<table><tr><td>时间</td><td>任务</td><td>频率</td></tr><tr><td>07:00</td><td>盘前重大信息分析</td><td>每天（含周末/休市日，周末侧重周末消息与下周展望）</td></tr><tr><td>10:00 / 11:00 / 13:30 / 14:30</td><td>盘中大盘分析+选股+复盘</td><td>每个交易日；休市或行情日期非当天保持安静</td></tr><tr><td>15:30</td><td>每日收盘总结页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:30</td><td>涨停跟踪页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:30</td><td>近5日涨停股走势页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:30</td><td>新增概念板块跟踪页检查</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:45</td><td>板块跟踪页+板块趋势图页更新</td><td>每个交易日；非交易日安静</td></tr><tr><td>15:10</td><td>板块和个股行情抓取（60日本地库+当月长期分片，临时放本地，暂不推远端）</td><td>每个交易日；非交易日安静</td></tr><tr><td>19:00</td><td>龙虎榜抓取存档 + 板块个股与龙虎榜一起推远端</td><td>每个交易日；非交易日安静；用户2026-12-23澄清两类数据19:00统一推远端</td></tr><tr><td>周日15:00</td><td>周总结与下周预测</td><td>每周；本周无交易日安静</td></tr><tr><td>每周（用户发PPT时）</td><td>投资策略建议页</td><td>用户每周发一份策略PPT，生成dated页面直接推GitHub</td></tr></table>
 <p>全部结果发主聊天，中文，数字与结论优先。</p>
 <p>非交易日（周末/节假日休市，或数据日期与当日不符）盘中与收盘类任务不生成、不推送、不发消息。</p>
 <h2>二、数据口径（全系统通用）</h2>
@@ -141,8 +141,8 @@
 <p>1. 策略PPT板块权重是否写入盘中选股规则（第十四节）。</p>
 <p>2. 工业富联分红实施公告静默盯守、0.382形态每日盘后筛选、华为链企稳盯守：2026-12-20提出，用户未确认，不创建。</p>
 <p>3. 143只形态股全表/按市值PE收窄：用户需要时再给。</p>
-<h2>十九、板块和个股行情存档（交易日19:00，与龙虎榜存档一致）</h2>
-<p>1. 每个交易日19:00存档当日板块和个股全量行情（定时任务 a-share-archive-1530，ID保留不变，非交易日安静）；用户2026-12-23要求与龙虎榜存档时间保持一致、都放在交易日晚上7点，由原15:10改至19:00。19:00入库前校验行情日期为当天、覆盖约5000只/983板块，不齐每3-5分钟重试至19:30并记录缺口，不得把旧日期数据当当日入库。注意15:30收盘总结/涨停/新概念、15:45板块/趋势图在存档之前运行，当日数据自行实时抓取，存档供次日及历史分析使用。</p>
+<h2>十九、板块和个股行情存档（交易日15:10抓取本地暂存，19:00与龙虎榜一起推远端）</h2>
+<p>1. 每个交易日15:10抓取当日板块和个股全量行情并先临时存入本地（60日本地库+当月长期分片，定时任务 a-share-archive-1530，非交易日安静），15:10不推远端；等19:00龙虎榜数据获取出来后，板块个股分片与龙虎榜分片一起推GitHub远端（用户2026-12-23澄清：不是19:00才抓行情，统一的是推远端时间）。15:10入库前校验行情日期为当天、覆盖约5000只/983板块，不齐每3-5分钟重试至15:25并记录缺口，不得把旧日期数据当当日入库。15:30收盘总结/涨停/新概念、15:45板块/趋势图可直接查本地存档。</p>
 <p>2. 存放：本地 SQLite 单文件 <code>~/workspace/goals/a/hidden_files/archive/market_archive.db</code>，不进GitHub；抓取脚本 <code>~/workspace/goals/a/hidden_files/scripts/archive_daily.py</code>。</p>
 <p>3. 股票表 stock_daily（剔除北交所9/8开头、ST，约5030只）：日期、代码、名称、开盘、最高、最低、收盘、涨跌幅、成交量、成交额、换手率、MA5/10/20/30/60/120。</p>
 <p>4. 板块表 board_daily（行业+概念，概念过滤伪概念）：日期、板块代码、名称、类型（industry/concept）、开盘、最高、最低、收盘、涨跌幅。</p>
@@ -172,12 +172,12 @@
 <p>1. 目的与查询分工：近60个交易日查本地存档 market_archive.db（第十九节，本地60日滑动删除）；超过60日查本地5年分片副本，超过5年从GitHub长期存档下载月分片查询。远端只增不减、不滑动删除（用户2026-12-23）；本地60日与本地5年分片副本均滑动删除（用户2026-12-23）。</p>
 <p>2. 存放：现有仓库 vincecxh1105-ai/stock-review-ledger 的 data-archive/ 目录，个股 data-archive/stocks/YYYY-MM-p{1,2,3}.csv.gz.b64（个股整月片超推送上限，按交易日三等分）、板块 data-archive/boards/YYYY-MM.csv.gz.b64，按月分片（每片远小于50MB）；清单 data-archive/manifest.json（行数、日期范围、gz大小与SHA256）；索引页 archive.html 列分片清单与下载链接，首页设入口。</p>
 <p>3. 格式说明：GitHub推送通道仅支持UTF-8文本（单次≤16MiB），二进制.gz无法直推，故分片为CSV→gzip→base64文本；还原命令 base64 -d YYYY-MM.csv.gz.b64 | gzip -d &gt; YYYY-MM.csv。字段与本地存档一致：个股 date,code,name,open,high,low,close,pct,volume,amount,turnover,ma5,ma10,ma20,ma30,ma60,ma120；板块 date,code,name,type,open,high,low,close,pct。</p>
-<p>4. 每日更新：并入19:00存档任务 a-share-archive-1530，本地入库后运行 long_archive.py daily 重导出当月分片、更新manifest与archive.html、只追加当天，远端不删除/裁剪任何历史分片，分批推送GitHub（单chunk≤280KB、每批约13个chunk，见第十六节批量推送规范）。本地滑动删除：本地分片副本只保留最近5年，超5年本地chunk删除（分片按月粒度，跨界月整片保留）；删除前必须下载远端chunk拼接解码且gz的SHA256与manifest一致确认已推送，未推送（如回填暂存）或校验失败绝不删；manifest保留全部条目作远端索引，删除记录 hidden_files/local_prune_log.json。</p>
+<p>4. 每日更新：15:10存档任务 a-share-archive-1530 本地入库后运行 long_archive.py daily 重导出当月分片、更新manifest与archive.html、只追加当天，先临时放本地不推远端；19:00龙虎榜数据出来后，与龙虎榜分片一起分批推送GitHub（单chunk≤280KB、每批约13个chunk，见第十六节批量推送规范），远端不删除/裁剪任何历史分片。本地滑动删除：本地分片副本只保留最近5年，超5年本地chunk删除（分片按月粒度，跨界月整片保留）；删除前必须下载远端chunk拼接解码且gz的SHA256与manifest一致确认已推送，未推送（如回填暂存）或校验失败绝不删；manifest保留全部条目作远端索引，删除记录 hidden_files/local_prune_log.json。</p>
 <p>5. 历史回填已完成（2026-12-23）：远端覆盖2021-12-23至2026-12-22，244个分片、6815817行（个股+行业/概念板块），全部chunk分批推送并逐批验证，索引页返回200、manifest与本地一致。回填以当前股票/板块名单为宇宙（已退市个股、已下线板块不在内），新设板块/停牌/新上市缺日如实缺失不编造。脚本 hidden_files/scripts/long_archive.py。</p>
 <h2>二十三、龙虎榜存档（GitHub，远端只增不减、本地5年滑动删除，交易日19:00，2026-12-23用户确认）</h2>
 <p>网页：<a href="https://vincecxh1105-ai.github.io/stock-review-ledger/lhb.html">https://vincecxh1105-ai.github.io/stock-review-ledger/lhb.html</a></p>
 <p>1. 数据：东方财富龙虎榜（datacenter接口 RPT_DAILYBILLBOARD_DETAILSNEW 上榜记录 + RPT_BILLBOARD_DAILYDETAILSBUY/SELL 买卖前五席位），字段含日期、代码、名称、上榜原因、收盘价、涨跌幅、换手率、龙虎榜买入/卖出/净额、买一至买五与卖一至卖五席位名称及各自买入/卖出/净额（金额人民币元）。</p>
-<p>2. 远端只增不减、本地滑动删除（用户2026-12-23）：每交易日19:00定时任务 a-share-lhb-daily-1900 只追加当天，远端分片永不删除历史数据；本地分片副本与lhb.db只保留最近5年滑动删除，删除前必须远端chunk拼接解码SHA256与manifest一致且manifest完整覆盖本地该月数据，未推送或校验失败绝不删，manifest保留全部条目作远端索引；非交易日安静跳过，不把旧数据当当天入库；数据校验（上榜条数、席位数、日期）异常不推送坏数据。</p>
+<p>2. 远端只增不减、本地滑动删除（用户2026-12-23）：每交易日19:00定时任务 a-share-lhb-daily-1900 抓取龙虎榜并只追加当天，同时把15:10已本地暂存的板块个股分片与龙虎榜分片一起推远端，远端分片永不删除历史数据；本地分片副本与lhb.db只保留最近5年滑动删除，删除前必须远端chunk拼接解码SHA256与manifest一致且manifest完整覆盖本地该月数据，未推送或校验失败绝不删，manifest保留全部条目作远端索引；非交易日安静跳过，不把旧数据当当天入库；数据校验（上榜条数、席位数、日期）异常不推送坏数据。</p>
 <p>3. 存储：本地SQLite <code>hidden_files/lhb/lhb.db</code>（details/seats两表）；GitHub仓库 data-archive/lhb/YYYY-MM.csv.gz.b64 按月分片（宽表CSV→gzip→base64，chunk≤280KB，清单 lhb_manifest.json 含行数/日期范围/SHA256），还原 <code>cat YYYY-MM.csv.gz.b64.* | base64 -d | gzip -d</code>。网页 lhb.html 显示最近交易日龙虎榜表（股票/涨跌幅/换手/净额/买卖前五席位/上榜原因）+历史分片下载，首页设入口。</p>
 <p>4. 脚本 <code>hidden_files/scripts/lhb_archive.py</code>（backfill/fetch-day/export/index/daily），按月断点续传，进度 hidden_files/lhb/progress.json；推送遵循批量推送规范（推前量大小、每批验证、索引最后），审批超时数据保留本地下次一并推。</p>
 <p>5. 首版已上线（2026-12-23）：覆盖2021-12-23至2026-12-22，1211个交易日、93840条上榜记录、937185条席位记录，61个月分片、130个chunk；lhb.html验证可访问。</p>
