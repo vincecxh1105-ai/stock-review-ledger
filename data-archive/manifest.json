@@ -1193,20 +1193,20 @@
   "month": "2026-12",
   "part": null,
   "path": "data-archive/boards/2026-12.csv.gz.b64",
-  "rows": 20593,
+  "rows": 22559,
   "date_min": "2026-12-01",
-  "date_max": "2026-12-29",
-  "trading_days": 21,
-  "csv_bytes": 1571582,
-  "gz_bytes": 565124,
-  "b64_bytes": 763415,
+  "date_max": "2026-12-31",
+  "trading_days": 23,
+  "csv_bytes": 1722926,
+  "gz_bytes": 619368,
+  "b64_bytes": 836691,
   "chunks": [
    "data-archive/boards/2026-12.csv.gz.b64.001",
    "data-archive/boards/2026-12.csv.gz.b64.002",
    "data-archive/boards/2026-12.csv.gz.b64.003"
   ],
   "chunk_bytes": 280000,
-  "sha256_gz": "eb5a6c95fc9d49947f4ab73068753400ec68aa4ebed03b87242f58759346f174"
+  "sha256_gz": "7117fa0f06c25370a4e6d664a2a491679833787c6f0ae72dfdb6ceb4f32f0d79"
  },
  {
   "kind": "stocks",
@@ -5885,13 +5885,13 @@
   "month": "2026-12",
   "part": 2,
   "path": "data-archive/stocks/2026-12-p2.csv.gz.b64",
-  "rows": 35193,
+  "rows": 40218,
   "date_min": "2026-12-10",
-  "date_max": "2026-12-18",
-  "trading_days": 7,
-  "csv_bytes": 4507435,
-  "gz_bytes": 1926194,
-  "b64_bytes": 2602053,
+  "date_max": "2026-12-21",
+  "trading_days": 8,
+  "csv_bytes": 5149942,
+  "gz_bytes": 2200077,
+  "b64_bytes": 2972034,
   "chunks": [
    "data-archive/stocks/2026-12-p2.csv.gz.b64.001",
    "data-archive/stocks/2026-12-p2.csv.gz.b64.002",
@@ -5902,23 +5902,24 @@
    "data-archive/stocks/2026-12-p2.csv.gz.b64.007",
    "data-archive/stocks/2026-12-p2.csv.gz.b64.008",
    "data-archive/stocks/2026-12-p2.csv.gz.b64.009",
-   "data-archive/stocks/2026-12-p2.csv.gz.b64.010"
+   "data-archive/stocks/2026-12-p2.csv.gz.b64.010",
+   "data-archive/stocks/2026-12-p2.csv.gz.b64.011"
   ],
   "chunk_bytes": 280000,
-  "sha256_gz": "485bb26a04a0425ee4d2d3397f345004ce96045e025abb1deb77ca6a8f5cc3ac"
+  "sha256_gz": "4a4ca45cc91d503639833c14ca875a09ddacc090ddcf3258a06622383d7d6d8c"
  },
  {
   "kind": "stocks",
   "month": "2026-12",
   "part": 3,
   "path": "data-archive/stocks/2026-12-p3.csv.gz.b64",
-  "rows": 35208,
-  "date_min": "2026-12-21",
-  "date_max": "2026-12-29",
-  "trading_days": 7,
-  "csv_bytes": 4604972,
-  "gz_bytes": 2004563,
-  "b64_bytes": 2707920,
+  "rows": 40248,
+  "date_min": "2026-12-22",
+  "date_max": "2026-12-31",
+  "trading_days": 8,
+  "csv_bytes": 5287505,
+  "gz_bytes": 2311996,
+  "b64_bytes": 3123226,
   "chunks": [
    "data-archive/stocks/2026-12-p3.csv.gz.b64.001",
    "data-archive/stocks/2026-12-p3.csv.gz.b64.002",
@@ -5929,9 +5930,11 @@
    "data-archive/stocks/2026-12-p3.csv.gz.b64.007",
    "data-archive/stocks/2026-12-p3.csv.gz.b64.008",
    "data-archive/stocks/2026-12-p3.csv.gz.b64.009",
-   "data-archive/stocks/2026-12-p3.csv.gz.b64.010"
+   "data-archive/stocks/2026-12-p3.csv.gz.b64.010",
+   "data-archive/stocks/2026-12-p3.csv.gz.b64.011",
+   "data-archive/stocks/2026-12-p3.csv.gz.b64.012"
   ],
   "chunk_bytes": 280000,
-  "sha256_gz": "00dd9e9a471cc1b31b69dbcca3897ee36c57433e9762612af5309fa1c02dbdae"
+  "sha256_gz": "6b56e0aa3e51d3c6b60903dea3dff17b5b643f3a0082bd6b16dd7ab94dfba555"
  }
 ]
