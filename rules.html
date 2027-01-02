@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>选股与复盘规则</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:820px;margin:30px auto;padding:0 20px;line-height:1.8;color:#222}a{color:#0969da;word-break:break-all}h2{border-bottom:1px solid #eee;padding-bottom:6px;margin-top:36px}code{background:#f6f8fa;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}</style></head><body><p><a href="index.html">← 首页</a></p>
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>选股与复盘规则</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:820px;margin:30px auto;padding:0 20px;line-height:1.8;color:#222}a{color:#0969da;word-break:break-all}h2{border-bottom:1px solid #eee;padding-bottom:6px;margin-top:36px}code{background:#f6f8fa;padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}</style></head><body><p class="backnav"><a href="index.html">← 返回主页</a></p><p><a href="index.html">← 首页</a></p>
 <h1>A股分析系统规则（详细版·最新汇总）</h1>
 <p>制定：2026-12-21用户逐条确认；重新生成：2026-12-23（汇总12-21至12-23全部新增与变更，与全部定时任务实际执行时间核对一致；含盘前信息窗口、板块趋势图、新增概念、五年长期存档、龙虎榜存档，以及2026-12-23用户澄清：板块个股数据15:10抓取先临时放本地，19:00龙虎榜数据出来后一起推远端（不是19:00才抓行情））。本文只含A股规则。</p>
 <p>本文为现行全部规则汇总。用户修改规则时，同步更新本文、规则网页与对应定时任务。</p>
@@ -181,4 +181,4 @@
 <p>3. 存储：本地SQLite <code>hidden_files/lhb/lhb.db</code>（details/seats两表）；GitHub仓库 data-archive/lhb/YYYY-MM.csv.gz.b64 按月分片（宽表CSV→gzip→base64，chunk≤280KB，清单 lhb_manifest.json 含行数/日期范围/SHA256），还原 <code>cat YYYY-MM.csv.gz.b64.* | base64 -d | gzip -d</code>。网页 lhb.html 显示最近交易日龙虎榜表（股票/涨跌幅/换手/净额/买卖前五席位/上榜原因）+历史分片下载，首页设入口。</p>
 <p>4. 脚本 <code>hidden_files/scripts/lhb_archive.py</code>（backfill/fetch-day/export/index/daily），按月断点续传，进度 hidden_files/lhb/progress.json；推送遵循批量推送规范（推前量大小、每批验证、索引最后），审批超时数据保留本地下次一并推。</p>
 <p>5. 首版已上线（2026-12-23）：覆盖2021-12-23至2026-12-22，1211个交易日、93840条上榜记录、937185条席位记录，61个月分片、130个chunk；lhb.html验证可访问。</p>
-<p>信息分析不构成投资建议。</p></body></html>
+<p>信息分析不构成投资建议。</p><p class="backnav"><a href="index.html">← 返回主页</a></p></body></html>
